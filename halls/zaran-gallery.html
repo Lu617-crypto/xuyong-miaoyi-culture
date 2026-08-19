@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>扎染影像 | 叙永苗彝文化数字馆</title>
+
+
+<link 
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+
+<link rel="stylesheet" href="../css/style.css">
+
+
+</head>
+
+
+<body>
+
+
+<!-- 导航 -->
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+
+<div class="container">
+
+
+<a class="navbar-brand" href="../index.html">
+
+🔥 叙永苗彝文化数字馆
+
+</a>
+
+
+<button class="navbar-toggler"
+data-bs-toggle="collapse"
+data-bs-target="#nav">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+
+<div class="collapse navbar-collapse" id="nav">
+
+
+<ul class="navbar-nav ms-auto">
+
+
+<li class="nav-item">
+
+<a class="nav-link"
+href="../index.html">
+
+首页
+
+</a>
+
+</li>
+
+
+<li class="nav-item">
+
+<a class="nav-link active"
+href="#">
+
+调研影像
+
+</a>
+
+</li>
+
+
+<li class="nav-item">
+
+<a class="nav-link"
+href="gallery.html">
+
+返回影像馆
+
+</a>
+
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+</div>
+
+</nav>
+
+
+
+
+
+<!-- 顶部 -->
+
+<section class="hero"
+
+style="
+
+height:60vh;
+
+background:
+
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+
+url('../images/gallery/zaran1.jpg');
+
+background-size:cover;
+
+background-position:center 30%;
+
+">
+
+
+<div class="overlay">
+
+
+<h1>
+
+扎染影像档案
+
+</h1>
+
+
+<p>
+
+一缕靛蓝 · 记录苗韵传承
+
+</p>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<!-- 图片展示 -->
+
+
+<section class="container py-5">
+
+
+<h2 class="text-center mb-5">
+
+苗族扎染技艺记录
+
+</h2>
+
+
+
+
+<div class="row g-4" id="photoWall">
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+<footer class="text-center py-5">
+
+
+<a href="gallery.html"
+class="btn btn-outline-secondary">
+
+返回影像馆
+
+</a>
+
+
+<p class="mt-3">
+
+叙永苗彝文化数字馆
+
+</p>
+
+
+</footer>
+
+
+
+<script 
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+
+
+<!-- 图片放大窗口 -->
+
+<div class="modal fade" id="imageModal">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-body text-center">
+
+    <!-- 图片和箭头 -->
+    <div class="image-viewer">
+
+        <!-- 上一张 -->
+        <button 
+            type="button"
+            class="btn btn-dark"
+            id="prevBtn">
+            ←
+        </button>
+
+
+        <!-- 大图 -->
+        <img 
+            id="bigImage"
+            class="img-fluid"
+            style="max-height:75vh; max-width:80%; object-fit:contain;">
+
+
+        <!-- 下一张 -->
+        <button 
+            type="button"
+            class="btn btn-dark"
+            id="nextBtn">
+            →
+        </button>
+
+    </div>
+
+
+    <!-- 图片计数 -->
+    <div 
+        class="mt-3"
+        id="imageCounter">
+        1 / 19
+    </div>
+
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let photos = [
+
+    "zaran1.jpg",
+    "zaran2.jpg",
+    "zaran3.jpg",
+    "zaran4.jpg",
+    "zaran5.jpg",
+    "zaran6.jpg",
+    "zaran7.jpg",
+    "zaran8.jpg",
+    "zaran9.jpg",
+    "zaran10.jpg",
+    "zaran11.jpg",
+    "zaran12.jpg",
+    "zaran13.jpg",
+    "zaran14.jpg",
+    "zaran15.jpg",
+    "zaran16.jpg",
+    "zaran17.jpg",
+    "zaran18.jpg",
+    "zaran19.jpg"
+
+];
+
+
+let wall = document.getElementById("photoWall");
+
+
+// 生成照片墙
+photos.forEach(function(photo){
+
+    wall.innerHTML += `
+
+    <div class="col-md-4">
+
+        <img 
+            src="../images/gallery/${photo}"
+            class="img-fluid rounded shadow photo-item">
+
+    </div>
+
+    `;
+
+});
+
+
+let currentIndex = 0;
+
+let imgs = document.querySelectorAll(".photo-item");
+
+let bigImage = document.getElementById("bigImage");
+
+let counter = document.getElementById("imageCounter");
+
+let modal = new bootstrap.Modal(
+    document.getElementById("imageModal")
+);
+
+
+// 点击图片
+imgs.forEach(function(img, index){
+
+    img.onclick = function(){
+
+        currentIndex = index;
+
+        showImage();
+
+        modal.show();
+
+    };
+
+});
+
+
+// 显示图片
+function showImage(){
+
+    bigImage.src = "../images/gallery/" + photos[currentIndex];
+
+    counter.innerText =
+        (currentIndex + 1) + " / " + photos.length;
+
+}
+
+
+// 上一张
+document.getElementById("prevBtn").onclick = function(){
+
+    currentIndex--;
+
+    if(currentIndex < 0){
+
+        currentIndex = photos.length - 1;
+
+    }
+
+    showImage();
+
+};
+
+
+// 下一张
+document.getElementById("nextBtn").onclick = function(){
+
+    currentIndex++;
+
+    if(currentIndex >= photos.length){
+
+        currentIndex = 0;
+
+    }
+
+    showImage();
+
+};
+
+</script>
+
+
+
+</body>
+
+</html>
